@@ -211,10 +211,7 @@ The Worker sandbox has **no import map**. Bundle **everything** into a single ES
 | **Your plugin repo** | `npx @inflowenger/ui-compile ./ui` | **Preferred** — no inflow-js clone ([`@inflowenger/ui-compile`](../packages/ui-compile)) |
 | **inflow-js** (this repo) | `pnpm --filter @inflowenger/lab build:guests` | Compiles **lab demo** guests → `lab/public/guests/*.js` |
 | **inflow-js** | `packages/plugin-sandbox` → `pnpm run generate` → `scripts/build-guests.mjs` | Inlines Worker/iframe **bootstraps** into the npm package — **not** your plugin UI |
-| **Your plugin repo** | `./scripts/rebuild-guests.sh` in **plugin-ui-renderer-sample** | Legacy wrapper: copies into lab, runs `build:guests`, copies back |
-| **Your plugin repo** | `inflow-js/scripts/compile-guest-bundle.sh` | Same as rebuild-guests.sh when you have a local clone |
-
-There is **no** `scripts/rebuild-guests*` in inflow-js itself.
+| **inflow-js clone** | `scripts/compile-guest-bundle.sh` | Copies plugin `ui/` into lab, runs `build:guests`, copies back |
 
 #### Option 1 — npm / npx (recommended)
 

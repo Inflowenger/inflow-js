@@ -33,10 +33,8 @@ Options:
   --react-out FILE    Output bundle (default: ui/renderer-react.js)
   -h, --help          This message
 
-There is no "rebuild-guests" script inside inflow-js — lab uses build:guests.
-Prefer npm: npx @inflowenger/ui-compile ./ui
-The sample plugin repo ships scripts/rebuild-guests.sh as a thin wrapper around
-this same flow.
+Plugin authors should use: npx @inflowenger/ui-compile ./ui
+This script is for maintainers who already have an inflow-js checkout (lab build:guests).
 EOF
 }
 
