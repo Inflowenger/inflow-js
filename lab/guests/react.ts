@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 import type { GuestContext } from '@inflowenger/plugin-sandbox/guest'
 
 /**
- * The React half of the renderer-smoke plugin. Written with createElement so
+ * React guest for plugin-render-sample. Written with createElement so
  * the guest exercises the same Remote DOM surface a JSX build would, without
  * needing a second JSX transform configuration.
  *
@@ -72,7 +72,7 @@ function Guest({ ctx }: { ctx: GuestContext }): ReactElement {
   return createElement(
     'section',
     { className: 'if-vstack', 'data-renderer-smoke': 'react' },
-    createElement('p', { className: 'if-desc' }, 'A React component running in the renderer-smoke plugin.'),
+    createElement('p', { className: 'if-desc' }, 'A React component running in plugin-render-sample.'),
     createElement(
       'div',
       { className: 'if-control' },

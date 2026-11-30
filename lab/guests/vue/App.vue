@@ -15,7 +15,7 @@ import type { GuestContext } from '@inflowenger/plugin-sandbox/guest'
  *
  * The component carries both lab demos. With `demo.action` it renders the
  * issue-picker used by the sandbox page; with `renderer.vue.echo` it renders
- * the message field served by the renderer-smoke plugin.
+ * the message field served by plugin-render-sample (renderer.vue.echo).
  */
 const props = defineProps<{ ctx: GuestContext }>()
 
@@ -90,7 +90,7 @@ function pick(id: string) {
     <p class="if-desc">
       {{
         isSmokeAction
-          ? 'A Vue 3 SFC running in the renderer-smoke plugin.'
+          ? 'A Vue 3 SFC running in plugin-render-sample.'
           : 'A Vue 3 SFC, compiled to JavaScript and running in a Web Worker. It has no DOM — every node below was described to the host, which built it.'
       }}
     </p>

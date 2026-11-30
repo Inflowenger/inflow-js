@@ -260,7 +260,7 @@ form := formkit.New("Renderer smoke test").
 The workflow is: edit `App.vue`, run `build:guests`, copy or serve the generated
 `.js`. Commit the `.vue` and `main.ts` sources as the maintainable code. Treat the
 generated bundle as build output unless your deployment embeds it, as the Go sample
-does in `renderer-smoke`.
+does in [`plugin-ui-renderer-sample`](https://github.com/Inflowenger/plugin-ui-renderer-sample).
 
 The same pattern is used for React and Preact: framework source stays in
 `lab/guests/react.ts` or `lab/guests/preact.tsx`; the sandbox consumes only the
