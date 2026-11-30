@@ -221,9 +221,21 @@ lab/vite.guests.config.ts   # @vitejs/plugin-vue + library-mode ES build
 Build it with:
 
 ```sh
-# from the repository root
+# from the inflow-js repository root
 pnpm --filter @inflowenger/lab build:guests
 ```
+
+From **your plugin repo** (recommended):
+
+```sh
+npx @inflowenger/ui-compile ./ui
+```
+
+Package: [`@inflowenger/ui-compile`](../../packages/ui-compile). For inflow-js contributors,
+use `pnpm --filter @inflowenger/lab build:guests` or
+[`scripts/compile-guest-bundle.sh`](../../scripts/compile-guest-bundle.sh).
+`packages/plugin-sandbox/scripts/build-guests.mjs` only inlines Worker/iframe bootstraps
+for this npm library — not plugin UI.
 
 That command keeps the sources in place and writes the deployable module here:
 
@@ -261,6 +273,9 @@ The workflow is: edit `App.vue`, run `build:guests`, copy or serve the generated
 `.js`. Commit the `.vue` and `main.ts` sources as the maintainable code. Treat the
 generated bundle as build output unless your deployment embeds it, as the Go sample
 does in [`plugin-ui-renderer-sample`](https://github.com/Inflowenger/plugin-ui-renderer-sample).
+
+Step-by-step for plugin authors (declarative vs Vue/React paths):
+[`docs/creating-plugin-forms.md`](../../docs/creating-plugin-forms.md).
 
 The same pattern is used for React and Preact: framework source stays in
 `lab/guests/react.ts` or `lab/guests/preact.tsx`; the sandbox consumes only the

@@ -7,15 +7,35 @@ The JavaScript/TypeScript packages a frontend uses to talk to the Inflow ecosyst
 | [`@inflowenger/plugin-form-builder`](packages/plugin-form-builder) | Renders Inflow's `x-inflow-ui` schema extension as real form widgets — buttons wired to your own actions — on top of JSON Forms. | Vue 3, JSON Forms |
 | [`@inflowenger/plugin-sandbox`](packages/plugin-sandbox) | Runs a plugin's *own* UI code — Vue, React, anything compiled — inside your page, isolated, and inheriting your CSS and theme. For the dialogs a schema cannot describe. | Vue 3, Remote DOM |
 | [`@inflowenger/flow-trace`](packages/flow-trace) | Turns the Inflow process event stream into flow movement and completion: where the process is, which edges it took, whether it finished. | nothing |
+| [`@inflowenger/ui-compile`](packages/ui-compile) | **CLI for plugin authors** — `npx @inflowenger/ui-compile ./ui` bundles Vue/React sandbox guests to one `.js` (publishable on npm). | Node 20+ |
 
 They are independent. Take one, take both.
 
 `flow-trace` has no dependencies and no framework — it runs in a browser, in Node, or in a test. `plugin-form-builder` is Vue-only. If you are on React today, `flow-trace` is still yours to use.
 
+**Building a plugin node (not a host app)?** See [`docs/creating-plugin-forms.md`](docs/creating-plugin-forms.md) — `formkit` for most forms, `npx @inflowenger/ui-compile ./ui` for Vue/React guests ([plugin-ui-renderer-sample](https://github.com/Inflowenger/plugin-ui-renderer-sample)).
+
 ## Install
 
+**Host application** (draws plugin forms in the browser):
+
 ```sh
-pnpm add @inflowenger/plugin-form-builder @inflowenger/plugin-sandbox @inflowenger/flow-trace
+npm install @inflowenger/plugin-form-builder @inflowenger/plugin-sandbox @inflowenger/flow-trace
+# or: pnpm add …
+```
+
+**Plugin author** (custom Vue/React drawer — no clone required):
+
+```sh
+npm install -D @inflowenger/ui-compile
+npx @inflowenger/ui-compile ./ui    # → ui/renderer-vue.js, …
+```
+
+**Hack on this repo:**
+
+```sh
+git clone https://github.com/Inflowenger/inflow-js.git
+cd inflow-js && pnpm install && pnpm -r build
 ```
 
 Public packages on the npm registry — no token, no `.npmrc`, nothing to configure.
@@ -235,7 +255,7 @@ pnpm --filter @inflowenger/lab dev
 
 `plugin-form-builder` builds with Vite in library mode. Vue and JSON Forms are `peerDependencies` and stay external — the consuming app owns those, and bundling a second copy of Vue breaks reactivity in ways that are miserable to debug.
 
-Sandbox guests are compiled the other way: the lab keeps the framework source — for example [`lab/guests/vue/App.vue`](lab/guests/vue/App.vue) — and `pnpm --filter @inflowenger/lab build:guests` writes self-contained ES modules to `lab/public/guests/`. Edit the `.vue` file, rebuild, and serve or embed the generated `.js`; the source file remains the code you maintain. The full recipe is in [`packages/plugin-sandbox/README.md`](packages/plugin-sandbox/README.md#compiling-a-vue-sfc-without-losing-the-vue-file).
+Sandbox guests are compiled the other way: the lab keeps the framework source — for example [`lab/guests/vue/App.vue`](lab/guests/vue/App.vue) — and `pnpm --filter @inflowenger/lab build:guests` writes self-contained ES modules to `lab/public/guests/`. Edit the `.vue` file, rebuild, and serve or embed the generated `.js`; the source file remains the code you maintain. Plugin repos should use **`npx @inflowenger/ui-compile ./ui`** ([`packages/ui-compile`](packages/ui-compile)). In this repo, lab sources use `pnpm --filter @inflowenger/lab build:guests`. See [`packages/plugin-sandbox/README.md`](packages/plugin-sandbox/README.md#compiling-a-vue-sfc-without-losing-the-vue-file) and [`docs/creating-plugin-forms.md`](docs/creating-plugin-forms.md).
 
 The lab is the first place to try a change: leave `pnpm --filter <pkg> dev` running to rebuild on save, and the lab picks the new `dist` up. It renders both packages against data that ships with the repo, so a regression is visible without wiring anything up. `pnpm -r build` builds it too, which means CI typechecks the packages against a real consumer on every push.
 
@@ -256,7 +276,7 @@ git tag plugin-form-builder-v0.2.0
 git push origin plugin-form-builder-v0.2.0
 ```
 
-Tags are per-package (`plugin-form-builder-v*`, `plugin-sandbox-v*`, `flow-trace-v*`) — each version independently, and there is no reason to drag one forward because another moved. CI refuses to publish if the tag and the `package.json` version disagree.
+Tags are per-package (`plugin-form-builder-v*`, `plugin-sandbox-v*`, `flow-trace-v*`, `ui-compile-v*`) — each version independently, and there is no reason to drag one forward because another moved. CI refuses to publish if the tag and the `package.json` version disagree.
 
 
 ## License

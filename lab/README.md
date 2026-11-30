@@ -22,7 +22,23 @@ The lab depends on both packages through `workspace:*`, which resolves to their 
 |---|---|---|
 | **Form Preview** | plugin-form-builder | A schema / UI-schema pair, edited live, rendered through the Inflow renderers. Every action call is listed with what it saw and the patch it wrote. |
 | **Debug Enum** | plugin-form-builder | A wrapped enum beside a plain one. A regression check with a UI. |
+| **Sandboxed Renderers** | plugin-sandbox | One schema, three renderer modes (`jsonforms`, `remote`, `iframe`) and Vue/React/vanilla guests from `public/guests/`. |
 | **Run Replay** | flow-trace | A captured engine run fed to a tracker one message at a time, with controls to reorder, drop, and pollute the stream. |
+
+### Guest bundles (`build:guests`)
+
+Framework guests under [`guests/`](guests/) compile to [`public/guests/*.js`](public/guests/).
+This is what the Sandboxed Renderers page serves — and the same Vite settings plugin
+authors should copy.
+
+```sh
+pnpm --filter @inflowenger/lab build:guests
+```
+
+From a **plugin** repository, use npm:
+`npx @inflowenger/ui-compile ./ui` ([`@inflowenger/ui-compile`](../packages/ui-compile)).
+Optional: [`../scripts/compile-guest-bundle.sh`](../scripts/compile-guest-bundle.sh) if you
+already clone inflow-js.
 
 ### Form Preview
 
